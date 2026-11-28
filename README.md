@@ -125,7 +125,7 @@ flowchart LR
 | Reproducibility | Seeded scene generator (specs regenerate bit for bit on macOS arm64, where they were generated; on Linux, libm rounds sin / cos differently and floats agree within 3 ulp, everything else exactly), seeded error draws per (episode, view, level), bit-identical figures, sealed outcomes reproduced with `--reproduce` | [docs/reproduce.md](docs/reproduce.md) |
 | Statistics | Scene-group cluster bootstrap 95% CIs; paired comparisons that report "only A correct / only B correct" | `activeperception/metrics.py` |
 | Tests and CI | 300+ tests (synthetic world, analytic ray-casting, leakage, sealing, README numbers vs result files); GitHub Actions without Docker or GPU | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
-| Shared-machine hygiene | Resource preflight (lock, CPU, RAM, Apple GPU) before heavy work; a shared GPU lock for CUDA jobs; containers isolated by name and network namespace | `activeperception/preflight.py`, [MACHINE_POLICY.md](MACHINE_POLICY.md) |
+| Shared-machine hygiene | Resource preflight (lock, CPU, RAM, Apple GPU) before heavy work; a shared GPU lock for CUDA jobs; containers isolated by name and network namespace | `activeperception/preflight.py` |
 | Demo tooling | The animation tool rebuilds every decision input from deployable data and fails if it differs from the run log | `tools/make_demo.py` |
 
 ## Quick start
@@ -592,7 +592,6 @@ tests/                     300+ tests, including README numbers against the resu
 ```
 
 Research definition: [SPEC.md](SPEC.md). Experiment rules: [docs/EXPERIMENT_RULES.md](docs/EXPERIMENT_RULES.md).
-Progress log: [NEXT.md](NEXT.md).
 
 ## License
 

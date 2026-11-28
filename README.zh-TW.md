@@ -133,7 +133,7 @@ flowchart LR
 | 封存 | `SEALED.sha256` 釘住所有已 commit 的結果檔與凍結的 episode sets；凍結設定只釘了 v1 / v2 的 `frozen.py`、`frozen_v2.py`（`frozen_v3.py`–`frozen_v5.py` 沒有釘住）。只有 v1 / v2 的正式 runner 會拒絕重跑封存的 test / holdout，只能 `--reproduce` 逐位元比對；其他正式 runner（R0a、R0b、detector-v2、v3–v5）只拒絕覆寫自己已有的輸出，Nav2 批次（`nav-b0*`、`nav-b2`）只跳過輸出目錄裡已有結果的工作，換一個輸出目錄都能重跑。B 的 depth 模型腳本（decision 028）完全沒有檢查，會直接覆寫輸出檔 | `uv run python -m activeperception.seal verify` |
 | 可重現的誤差模型 | depth / 位姿誤差以（episode、視角、等級）固定 seed 抽樣；同一管線重跑逐項相同（例如 H-P 開發評估中 B0 與既有 v5 開發結果 9 組條件逐項相同） | `activeperception/r0b_noise.py`、`depthnoise/d3.py` |
 | 統計 | scene group cluster bootstrap 的 95% CI、成對比較（只有 A 對 / 只有 B 對的集數） | `activeperception/metrics.py`、`nav/b1_analysis.py` |
-| 共用機器的資源管理 | 重工作前的預檢（Mac heavy lock、CPU、RAM、Apple GPU），長時間工作每個 job 開始前等鎖；GPU 工作用 `flock` 取得共享 GPU lock | `uv run python -m activeperception.preflight`（[MACHINE_POLICY.md](MACHINE_POLICY.md)） |
+| 共用機器的資源管理 | 重工作前的預檢（Mac heavy lock、CPU、RAM、Apple GPU），長時間工作每個 job 開始前等鎖；GPU 工作用 `flock` 取得共享 GPU lock | `uv run python -m activeperception.preflight` |
 | 測試與 CI | 300 多個測試：correctness（synthetic world、解析 ray-cast）、leakage、封存、中英文 README 的主要數字對照已 commit 的結果檔；GitHub Actions 不需要 Docker / GPU | `uv run pytest`、[`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
 ## 結果
@@ -583,7 +583,7 @@ uv run python -m activeperception.preflight             # 重工作前：Mac hea
 
 從「不需 Docker 的檢查」到「完整重跑 Core 與 Advanced B」的四個層級、所需時間與封存資料的逐位元比對，見 [docs/reproduce.md](docs/reproduce.md)。
 平台版本與 image digest：[docs/platform/versions.md](docs/platform/versions.md)、[versions-nav.md](docs/platform/versions-nav.md)。
-GPU 工作（detector 選型與 Core 偵測）在共享的 RTX 5070 Ti 上執行，遵守 GPU lock（[MACHINE_POLICY.md](MACHINE_POLICY.md)）。
+GPU 工作（detector 選型與 Core 偵測）在共享的 RTX 5070 Ti 上執行，遵守共享 GPU lock 獨占機制。
 
 ## 限制
 
@@ -681,7 +681,6 @@ docs/v5-development.md     v5 開發紀錄：比例自我校正、假設帶消�
 docs/e0-report.md          E0：zone 內相似物件的方法、指標與可行性（E1 暫緩）
 docs/d3p0-diagnosis.md     D3×P0 診斷：定位誤差、可觀測性與 inconclusive
 docs/hp-development.md     H-P 開發評估：未通過安全 Gate 的研究假設（結案）
-docs/incidents/            資源事件紀錄（2026-10-16 與其他專案的 benchmark 重疊）
 docs/detv2-development.md  A：資料與困難負樣本分析、RTX 之後的步驟
 docs/depth-noise-check.md  B：真實 D435 / D455 vs 誤差模型
 docs/reproduce.md          重現指南（四個層級 ＋ 各研究階段）
@@ -691,7 +690,7 @@ LICENSE                    BSD-3-Clause（原創程式碼）
 THIRD_PARTY_NOTICES.md     第三方內容的來源與授權（不在 BSD-3-Clause 範圍內）
 ```
 
-研究定義：[SPEC.md](SPEC.md)。實驗規範：[docs/EXPERIMENT_RULES.md](docs/EXPERIMENT_RULES.md)。進度紀錄：[NEXT.md](NEXT.md)。
+研究定義：[SPEC.md](SPEC.md)。實驗規範：[docs/EXPERIMENT_RULES.md](docs/EXPERIMENT_RULES.md)。
 
 ## 授權
 

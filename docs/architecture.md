@@ -152,6 +152,6 @@ flowchart LR
 | `inspection-ap-nav` | + Nav2 1.3.13、TurtleBot 4 模擬（apt 0 upgraded，不改動底層） | B0 |
 | `inspection-ap-navdet` | + CPU torch / torchvision（detector 在容器內推論） | B1 / B2、Demo |
 
-- 主要機器：Apple M4 Pro（48 GB）上的 Docker Desktop。detector 選型與 Core 的偵測在共享 GPU 機器上執行，遵守 `/tmp/ai-portfolio-gpu.lock`（[MACHINE_POLICY.md](../MACHINE_POLICY.md)）。
+- 主要機器：Apple M4 Pro（48 GB）上的 Docker Desktop。detector 選型與 Core 的偵測在共享 GPU 機器上執行，遵守共享 GPU lock（`/tmp/ai-portfolio-gpu.lock`）。
 - 只使用 `inspection-ap-*` 名稱的映像與容器，不碰其他專案的容器、網路與 volume。
 - 版本紀錄：[docs/platform/versions.md](platform/versions.md)、[versions-nav.md](platform/versions-nav.md)。

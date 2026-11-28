@@ -1,6 +1,6 @@
 # 重現指南
 
-分四個層級，越往下越完整、越花時間。本機的 render、照片、訓練權重等不在 git 裡的資料，2026-10-30 起放在私人備份，還原方式見 [restore-from-backup.md](restore-from-backup.md)。下表的時間是在 Apple M4 Pro（48 GB）、Docker Desktop 上量到的。
+分四個層級，越往下越完整、越花時間。本機的 render、照片、訓練權重等不在 git 裡的資料。下表的時間是在 Apple M4 Pro（48 GB）、Docker Desktop 上量到的。
 
 | 層級 | 需要 | 時間 | 能檢查什麼 |
 |---|---|---|---|
@@ -235,6 +235,6 @@ uv run python -m activeperception.v6.devreport runs/hp-dev --out /tmp/hp-dev   #
 ## 資源與隔離
 
 - 所有容器都叫 `inspection-ap-*`，各自有獨立的 network namespace，ROS 2 discovery 限制在 localhost。不碰其他專案的容器、網路與 volume，也不做全域的 Docker prune。
-- 大型批次執行前會檢查 `/tmp/ai-portfolio-mac-heavy.lock`；其他專案持有這個鎖時就不執行（[MACHINE_POLICY.md](../MACHINE_POLICY.md)）。
+- 大型批次執行前會檢查 `/tmp/ai-portfolio-mac-heavy.lock`；其他工作負載持有這個鎖時就不執行。
 - Mac 上可能有不取鎖的工作，所以重工作前先跑 `uv run python -m activeperception.preflight`（鎖、CPU 負載、RAM；用到 Apple GPU 時加 `--gpu`），未通過就不啟動。
 - 版本與 image digest：[docs/platform/versions.md](platform/versions.md)、[versions-nav.md](platform/versions-nav.md)。
