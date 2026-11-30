@@ -11,3 +11,5 @@
 - 選擇理由
 - 哪些指標 / split / budget 因此被凍結
 - 是否在看過任何正式結果後才新增或修改
+
+decision 與結果報告引用的 commit 編號是 2026-11-29 倉庫整理之前的編號，新舊對照見 [docs/history-map.md](../history-map.md)。
